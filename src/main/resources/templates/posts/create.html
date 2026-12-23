@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/create.css}">
+    <title>Create Post</title>
+</head>
+
+<body>
+
+<main class="form-container">
+<h1>Create New Post</h1>
+
+<form class="post-form" th:action="@{/posts}"
+      th:object="${postRequestDto}"
+      method="post"
+      novalidate>
+
+    <!-- Title -->
+    <div class="form-group">
+    <label>Title:</label>
+    <input type="text"
+           th:field="*{title}"
+           required>
+        <!-- Title Validation -->
+        <p class="error-message"
+           th:if="${#fields.hasErrors('title')}"
+           th:errors="*{title}">
+        </p>
+    </div>
+
+    <!-- Content -->
+    <div class="form-group">
+    <label>Content:</label>
+    <textarea th:field="*{content}"
+              required>
+    </textarea>
+        <!-- Content Validation -->
+        <p class="error-message"
+           th:if="${#fields.hasErrors('content')}"
+           th:errors="*{content}">
+        </p>
+    </div>
+
+    <!-- Tags -->
+    <div class="form-group">
+    <label>Tags:</label>
+    <input type="text"
+           th:field="*{tags}"
+           placeholder="">
+
+    <small>Separate multiple tags using commas.</small>
+        <!-- Tags Validation -->
+        <p class="error-message"
+           th:if="${#fields.hasErrors('tags')}"
+           th:errors="*{tags}">
+        </p>
+    </div>
+
+  <!--   Author
+    <div class="form-group">
+        <label for="authorId">Author:</label>
+
+        <select id="authorId"
+                th:field="*{authorId}"
+                required>
+
+            <option value="">Select Author</option>
+
+            <option th:each="user : ${users}"
+                    th:value="${user.id}"
+                    th:text="${user.name}">
+            </option>
+
+        </select>
+
+    </div>-->
+
+    <div class="form-group author-row">
+        <label>Author:</label>
+        <span th:text="${authorName}"></span>
+    </div>
+
+
+    <!-- Publish Status -->
+    <div class="form-group checkbox-group">
+    <label>
+        <input type="checkbox"
+               th:field="*{isPublished}">
+        Publish this post
+    </label>
+    </div>
+
+    <div class="form-actions">
+    <button type="submit" class="submit-button">Create Post</button>
+    <a class="cancel-link" th:href="@{/posts}">Cancel</a>
+    </div>
+
+</form>
+</main>
+
+</body>
+</html>

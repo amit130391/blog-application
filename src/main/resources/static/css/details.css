@@ -1,0 +1,156 @@
+
+/* 1. Basic page styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 2. Links and buttons */
+a {
+  color: #2785c7;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  background-color: #2785c7;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #176da9;
+}
+
+/* 3. Post details */
+h1 {
+  margin: 20px 0 10px;
+  font-size: 32px;
+}
+
+body > p {
+  margin: 8px 0;
+  color: #666;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.tag {
+  padding: 5px 12px;
+  background-color: #f0f0f0;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* Post content */
+body > div[th\:text] {
+  margin: 20px 0;
+  white-space: pre-wrap;
+}
+
+/* 4. Comments section */
+.comments-section {
+  margin-top: 30px;
+}
+
+.comments-section h2 {
+  margin-bottom: 10px;
+}
+
+.comment-list {
+  display: grid;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.comment-card {
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.comment-date {
+  color: #888;
+  font-size: 12px;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* 5. Comment forms */
+.add-comment-section,
+.edit-comment-form {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* 6. Mobile responsiveness */
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .comment-header {
+    flex-direction: column;
+  }
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 5px;
+}

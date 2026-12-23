@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Details</title>
+
+    <link rel="stylesheet" th:href="@{/css/details.css}">
+</head>
+
+<body>
+
+<a th:href="@{/posts}">Back to Posts</a>
+
+<!-- Success Message -->
+<p th:if="${successMessage}"
+   th:text="${successMessage}"
+   style="color: green;">
+</p>
+
+<!-- =====================================
+        POST DETAILS
+====================================== -->
+
+<h1 th:text="${post.title}"></h1>
+
+<p>
+    Written by:
+    <span th:text="${post.authorName}"></span>
+</p>
+
+<p>
+    Published:
+    <span th:text="${post.publishedAt}"></span>
+</p>
+
+<!-- Post Tags -->
+<div class="post-tags"
+     th:if="${not #lists.isEmpty(post.tags)}">
+
+    <span class="tag"
+          th:each="tag : ${post.tags}"
+          th:text="${tag}">
+    </span>
+
+</div>
+
+<hr>
+
+<!-- Post Content -->
+<div th:text="${post.content}"></div>
+
+<hr>
+
+<!-- Post Actions
+<a th:href="@{/posts/{id}/edit(id=${post.id})}">
+    Edit Post
+</a>
+
+<form th:action="@{/posts/{id}/delete(id=${post.id})}"
+      method="post">
+
+    <button type="submit">Delete Post</button>
+
+</form>-->
+
+<div th:if="${loggedInUserRole != null and
+             (loggedInUserRole.name() == 'ADMIN' or
+              loggedInUserId == post.authorId)}">
+
+    <a th:href="@{/posts/{id}/edit(id=${post.id})}">
+        Edit
+    </a>
+
+    <form th:action="@{/posts/{id}/delete(id=${post.id})}"
+          method="post">
+
+        <button type="submit">Delete</button>
+
+    </form>
+
+</div>
+
+
+<!-- =====================================
+        COMMENTS SECTION
+====================================== -->
+
+<section class="comments-section">
+
+    <h2>Comments</h2>
+
+    <p class="comments-count">
+        <span th:text="${#lists.size(comments)}">0</span>
+        Comments
+    </p>
+
+
+    <!-- =====================================
+         DISPLAY EXISTING COMMENTS
+    ====================================== -->
+
+    <div class="comment-list"
+         th:if="${not #lists.isEmpty(comments)}">
+
+        <div class="comment-card"
+             th:each="comment : ${comments}">
+
+            <!-- Comment Header -->
+            <div class="comment-header">
+
+                <strong th:text="${comment.name}"></strong>
+
+                <span class="comment-date"
+                      th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, hh:mm a')}">
+                </span>
+
+            </div>
+
+            <!-- Comment Content -->
+            <p class="comment-text"
+               th:text="${comment.comment}">
+            </p>
+
+
+            <!-- =====================================
+                 EDIT AND DELETE BUTTONS
+            ====================================== -->
+
+            <!--<div class="comment-actions">
+
+                &lt;!&ndash; Edit Button &ndash;&gt;
+                <button type="button"
+                        th:onclick="|document.getElementById('edit-comment-${comment.id}').style.display='block'|">
+
+                    Edit
+
+                </button>
+
+
+                &lt;!&ndash; Delete Form &ndash;&gt;
+                <form th:action="@{/posts/{postId}/comments/{commentId}/delete(
+                            postId=${post.id},
+                            commentId=${comment.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            onclick="return confirm('Are you sure you want to delete this comment?')">
+
+                        Delete
+
+                    </button>
+
+                </form>
+
+            </div>-->
+
+            <div class="comment-actions"
+                 th:if="${loggedInUserId != null and
+             (loggedInUserRole.name() == 'ADMIN' or
+              loggedInUserId == comment.userId)}">
+
+                <!-- Edit Button -->
+                <button type="button"
+                        th:onclick="|document.getElementById('edit-comment-${comment.id}').style.display='block'|">
+                    Edit
+                </button>
+
+                <!-- Delete Form -->
+                <form th:action="@{/posts/{postId}/comments/{commentId}/delete(
+                postId=${post.id},
+                commentId=${comment.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            onclick="return confirm('Are you sure you want to delete this comment?')">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- =====================================
+                 EDIT COMMENT FORM
+            ====================================== -->
+
+            <div th:id="'edit-comment-' + ${comment.id}"
+                 class="edit-comment-form"
+                 style="display: none;"
+                 th:if="${loggedInUserId != null and
+             (loggedInUserRole.name() == 'ADMIN' or
+              loggedInUserId == comment.userId)}">
+
+                <h4>Edit Comment</h4>
+
+                <form th:action="@{/posts/{postId}/comments/{commentId}(
+                            postId=${post.id},
+                            commentId=${comment.id})}"
+                      method="post">
+
+  <!--                  &lt;!&ndash; Name &ndash;&gt;
+                    <div class="form-group">
+
+                        <label>Name</label>
+
+                        <input type="text"
+                               name="name"
+                               th:value="${comment.name}"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+
+                    &lt;!&ndash; Email &ndash;&gt;
+                    <div class="form-group">
+
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="email"
+                               th:value="${comment.email}"
+                               maxlength="150"
+                               required>
+
+                    </div>-->
+
+
+                    <!-- Comment -->
+                    <div class="form-group">
+
+                        <label>Comment</label>
+
+                        <textarea name="comment"
+                                  th:text="${comment.comment}"
+                                  rows="4"
+                                  required>
+                        </textarea>
+
+                    </div>
+
+
+                    <!-- Save and Cancel -->
+                    <button type="submit">
+                        Save Changes
+                    </button>
+
+                    <button type="button"
+                            th:onclick="|document.getElementById('edit-comment-${comment.id}').style.display='none'|">
+
+                        Cancel
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         NO COMMENTS MESSAGE
+    ====================================== -->
+
+    <div class="no-comments"
+         th:if="${#lists.isEmpty(comments)}">
+
+        <p>No comments yet. Be the first to comment!</p>
+
+    </div>
+
+    <!-- =====================================
+         ADD COMMENT FORM
+    ====================================== -->
+
+    <div class="add-comment-section">
+
+        <h3>Leave a Comment</h3>
+
+        <form th:action="@{/posts/{id}/comments(id=${post.id})}"
+              th:object="${commentRequestDto}"
+              method="post"
+              >
+
+            <!-- =====================================
+                 GUEST USER: NAME AND EMAIL
+            ====================================== -->
+
+            <div th:if="${loggedInUserId == null}">
+
+                <!-- Name -->
+                <div class="form-group">
+
+                    <label for="guest-name">Your Name</label>
+
+                    <input type="text"
+                           id="guest-name"
+                           th:field="*{name}"
+                           placeholder="Enter your name"
+                           maxlength="100"
+                           required>
+
+                    <!-- NAME VALIDATION -->
+                    <p class="error-message"
+                       th:if="${#fields.hasErrors('name')}"
+                       th:errors="*{name}">
+                    </p>
+
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="guest-email">Your Email</label>
+
+                    <input type="email"
+                           id="guest-email"
+                           th:field="*{email}"
+                           placeholder="Enter your email address"
+                           maxlength="150"
+                           required>
+
+                    <p class="error-message"
+                       th:if="${#fields.hasErrors('email')}"
+                       th:errors="*{email}">
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 LOGGED-IN USER: AUTO-FILLED DETAILS
+            ====================================== -->
+
+            <div th:if="${loggedInUserId != null}">
+
+                <!-- Name -->
+                <div class="form-group">
+
+                    <label>Your Name</label>
+
+                    <input type="text"
+                           th:value="${loggedInUserName}"
+                           readonly>
+
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label>Your Email</label>
+
+                    <input type="email"
+                           th:value="${loggedInUserEmail}"
+                           readonly>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 COMMENT FIELD: BOTH USER TYPES
+            ====================================== -->
+
+            <div class="form-group">
+
+                <label for="comment">Your Comment</label>
+
+                <textarea id="comment"
+                          th:field="*{comment}"
+                          rows="5"
+                          placeholder="Write your comment..."
+                          required>
+            </textarea>
+
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('comment')}"
+                   th:errors="*{comment}">
+                </p>
+
+            </div>
+
+
+            <!-- Submit -->
+            <button type="submit" class="submit-button">
+                Post Comment
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</body>
+</html>

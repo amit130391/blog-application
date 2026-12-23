@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Post | MyBlog</title>
+
+    <link rel="stylesheet" th:href="@{/css/edit.css}">
+</head>
+
+<body>
+
+<header class="header">
+
+    <a th:href="@{/posts}" class="logo">MyBlog</a>
+
+    <div class="header-actions">
+        <a th:href="@{/posts}">Home</a>
+        <a th:href="@{/posts/new}" class="new-post-link">
+            Write a post
+        </a>
+    </div>
+
+</header>
+
+<main class="form-container">
+
+    <div class="form-heading">
+        <h1>Edit Your Post</h1>
+        <p>Update your story, make changes and save your work.</p>
+    </div>
+
+    <form th:action="@{/posts/{id}(id=${postId})}"
+          th:object="${postRequestDto}"
+          method="post">
+
+        <!-- Title -->
+        <div class="form-group">
+
+            <label for="title">Post Title</label>
+
+            <input type="text"
+                   id="title"
+                   th:field="*{title}"
+                   placeholder="Enter post title"
+                   required>
+
+            <!-- Title Validation -->
+            <p class="error-message"
+               th:if="${#fields.hasErrors('title')}"
+               th:errors="*{title}">
+            </p>
+
+        </div>
+
+        <!-- Content -->
+        <div class="form-group">
+
+            <label for="content">Post Content</label>
+
+            <textarea id="content"
+                      th:field="*{content}"
+                      rows="15"
+                      placeholder="Write your story..."
+                      required>
+            </textarea>
+
+            <!-- Content Validation -->
+            <p class="error-message"
+               th:if="${#fields.hasErrors('content')}"
+               th:errors="*{content}">
+            </p>
+        </div>
+
+        <!-- Tags -->
+        <div class="form-group">
+
+            <label for="tags">Tags</label>
+
+            <input type="text"
+                   id="tags"
+                   th:field="*{tags}"
+                   placeholder="">
+
+            <small>
+                Separate multiple tags using commas.
+            </small>
+
+            <!-- Tags Validation -->
+            <p class="error-message"
+               th:if="${#fields.hasErrors('tags')}"
+               th:errors="*{tags}">
+            </p>
+        </div>
+
+<!--        &lt;!&ndash; Author &ndash;&gt;
+        <div class="form-group">
+
+            <label for="authorId">Author</label>
+
+            <select id="authorId"
+                    th:field="*{authorId}"
+                    required>
+
+                <option value="">Select Author</option>
+
+                <option th:each="user : ${users}"
+                        th:value="${user.id}"
+                        th:text="${user.name}">
+                </option>
+
+            </select>
+
+        </div>-->
+
+        <!-- Publish Status -->
+        <div class="form-group checkbox-group">
+
+            <input type="checkbox"
+                   id="isPublished"
+                   th:field="*{isPublished}">
+
+            <label for="isPublished">
+                Publish this post
+            </label>
+
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <button type="submit" class="submit-button">
+                Save Changes
+            </button>
+
+            <a th:href="@{/posts}" class="cancel-link">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 MyBlog</p>
+</footer>
+
+</body>
+</html>

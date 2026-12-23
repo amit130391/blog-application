@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <h1>Create account</h1>
+
+    <div class="message error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <form th:action="@{/register}"
+          th:object="${registrationRequestDto}"
+          method="post">
+
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Name"
+               required>
+        <p class="error-message"
+           th:if="${#fields.hasErrors('name')}"
+           th:errors="*{name}">
+        </p>
+
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Email"
+               required>
+        <p class="error-message"
+           th:if="${#fields.hasErrors('email')}"
+           th:errors="*{email}">
+        </p>
+
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Password"
+               required>
+        <p class="error-message"
+           th:if="${#fields.hasErrors('password')}"
+           th:errors="*{password}">
+        </p>
+
+        <input type="password"
+               th:field="*{confirmPassword}"
+               placeholder="Confirm Password"
+               required>
+        <p class="error-message"
+           th:if="${#fields.hasErrors('confirmPassword')}"
+           th:errors="*{confirmPassword}">
+        </p>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p class="login-link">
+        Have account?
+        <a th:href="@{/login}">Login</a>
+    </p>
+
+    <p class="error-message"
+       th:if="${#fields.hasGlobalErrors()}"
+       th:each="error : ${#fields.globalErrors()}"
+       th:text="${error}">
+    </p>
+
+</div>
+
+</body>
+</html>

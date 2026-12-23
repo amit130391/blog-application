@@ -1,0 +1,47 @@
+
+package com.project.blog_application.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class CommentRequestDto {
+
+    @Size(max = 100, message = "Name cannot exceed 100 characters")
+    private String name;
+
+    @Email(message = "Please enter a valid email address")
+    @Size(max = 150, message = "Email cannot exceed 150 characters")
+    private String email;
+
+    @NotBlank(message = "Comment cannot be empty")
+    @Size(max = 2000, message = "Comment cannot exceed 2000 characters")
+    private String comment;
+
+    // Getters and Setters
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+}
