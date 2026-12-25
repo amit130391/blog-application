@@ -192,7 +192,7 @@ public class PostController {
             CustomUserDetails userDetails =
                     (CustomUserDetails) authentication.getPrincipal();
 
-            model.addAttribute("users", userService.getAllUsers());
+//            model.addAttribute("users", userService.getAllUsers());
 
             model.addAttribute(
                     "authorName",
@@ -232,7 +232,6 @@ public class PostController {
             if (i > 0) {
                 tagNames.append(", ");
             }
-
             tagNames.append(post.getTags().get(i));
         }
 
@@ -244,7 +243,7 @@ public class PostController {
         return "posts/edit";
     }
 
-    // Updates an existing blog post and redirects to its details page.
+
     /*@PostMapping("/{id}")
     public String updatePost(
             @PathVariable Long id,
@@ -261,6 +260,7 @@ public class PostController {
         return "redirect:/posts/" + id;
     }*/
 
+    // Updates an existing blog post and redirects to its details page.
     @PostMapping("/{id}")
     public String updatePost(
             @PathVariable Long id,
@@ -302,7 +302,7 @@ public class PostController {
         return "redirect:/posts";
     }
 
-    // Adds a new comment to the specified blog post.
+
    /* @PostMapping("/{id}/comments")
     public String addComment(
             @PathVariable Long id,

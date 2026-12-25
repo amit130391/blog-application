@@ -20,9 +20,9 @@
    style="color: green;">
 </p>
 
-<!-- =====================================
-        POST DETAILS
-====================================== -->
+<!---->
+<!--POST DETAILS-->
+<!---->
 
 <h1 th:text="${post.title}"></h1>
 
@@ -83,10 +83,9 @@
 
 </div>
 
-
-<!-- =====================================
-        COMMENTS SECTION
-====================================== -->
+<!---->
+<!--COMMENTS SECTION-->
+<!---->
 
 <section class="comments-section">
 
@@ -97,10 +96,9 @@
         Comments
     </p>
 
-
-    <!-- =====================================
-         DISPLAY EXISTING COMMENTS
-    ====================================== -->
+<!---->
+<!--DISPLAY EXISTING COMMENTS-->
+<!---->
 
     <div class="comment-list"
          th:if="${not #lists.isEmpty(comments)}">
@@ -124,11 +122,9 @@
                th:text="${comment.comment}">
             </p>
 
-
-            <!-- =====================================
-                 EDIT AND DELETE BUTTONS
-            ====================================== -->
-
+<!---->
+<!--EDIT AND DELETE BUTTONS-->
+<!---->
             <!--<div class="comment-actions">
 
                 &lt;!&ndash; Edit Button &ndash;&gt;
@@ -183,10 +179,9 @@
 
             </div>
 
-
-            <!-- =====================================
-                 EDIT COMMENT FORM
-            ====================================== -->
+<!---->
+<!--EDIT COMMENT FORM-->
+<!---->
 
             <div th:id="'edit-comment-' + ${comment.id}"
                  class="edit-comment-form"
@@ -264,10 +259,9 @@
 
     </div>
 
-
-    <!-- =====================================
-         NO COMMENTS MESSAGE
-    ====================================== -->
+<!---->
+<!--NO COMMENTS MESSAGE-->
+<!---->
 
     <div class="no-comments"
          th:if="${#lists.isEmpty(comments)}">
@@ -276,9 +270,9 @@
 
     </div>
 
-    <!-- =====================================
-         ADD COMMENT FORM
-    ====================================== -->
+<!---->
+<!--ADD COMMENT FORM-->
+<!---->
 
     <div class="add-comment-section">
 
@@ -289,9 +283,9 @@
               method="post"
               >
 
-            <!-- =====================================
-                 GUEST USER: NAME AND EMAIL
-            ====================================== -->
+<!---->
+<!--GUEST USER: NAME AND EMAIL-->
+<!---->
 
             <div th:if="${loggedInUserId == null}">
 
@@ -336,10 +330,9 @@
 
             </div>
 
-
-            <!-- =====================================
-                 LOGGED-IN USER: AUTO-FILLED DETAILS
-            ====================================== -->
+<!---->
+<!--LOGGED-IN USER: AUTO-FILLED DETAILS-->
+<!---->
 
             <div th:if="${loggedInUserId != null}">
 
@@ -367,10 +360,9 @@
 
             </div>
 
-
-            <!-- =====================================
-                 COMMENT FIELD: BOTH USER TYPES
-            ====================================== -->
+<!---->
+<!--COMMENT FIELD: BOTH USER TYPES-->
+<!---->
 
             <div class="form-group">
 

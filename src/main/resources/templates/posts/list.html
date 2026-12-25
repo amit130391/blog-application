@@ -121,7 +121,7 @@
                 </select>
 
                 <!-- Multiple Tag Filter -->
-                <select name="tagIds" multiple size="3">
+                <!--<select name="tagIds" multiple size="3">
 
                     <option th:each="tag : ${tags}"
                             th:value="${tag.id}"
@@ -129,7 +129,19 @@
                             th:selected="${selectedTagIds != null and selectedTagIds.contains(tag.id)}">
                     </option>
 
-                </select>
+                </select>-->
+                <details class="tag-dropdown">
+                    <summary>Select Tags</summary>
+                    <div class="tag-dropdown-content">
+                        <label th:each="tag : ${tags}">
+                            <input type="checkbox"
+                                   name="tagIds"
+                                   th:value="${tag.id}"
+                                   th:checked="${selectedTagIds != null and selectedTagIds.contains(tag.id)}">
+                            <span th:text="${tag.name}"></span>
+                        </label>
+                    </div>
+                </details>
 
                 <!-- Starting Date -->
                 <input type="date"

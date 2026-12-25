@@ -36,12 +36,12 @@ public class PostService {
         this.tagService=tagService;
     }
 
-//    @Transactional
-//    public Post createPost(Post post, Long authorId){
-//        User author = userService.findUserById(authorId);
-//        post.setAuthor(author);
-//        return postRepository.save(post);
-//    }
+/*    @Transactional
+    public Post createPost(Post post, Long authorId){
+        User author = userService.findUserById(authorId);
+        post.setAuthor(author);
+        return postRepository.save(post);
+    }*/
 
     @PreAuthorize("hasAnyAuthority('AUTHOR', 'ADMIN')")
     @Transactional
@@ -93,9 +93,7 @@ public class PostService {
             PostResponseDto dto = convertToDto(post);
             responseList.add(dto);
         }
-
         return responseList;
-
     }
 
     @Transactional(readOnly = true)

@@ -46,9 +46,7 @@ public class SecurityConfig {
                                 "/posts",
                                 "/posts/*",
                                 "/register",
-                                "/css/**",
-                                "/js/**",
-                                "/images/**"
+                                "/css/**"
                         ).permitAll()
 
                         // All remaining URLs require authentication
@@ -61,21 +59,22 @@ public class SecurityConfig {
                         .passwordParameter("password")
                         .defaultSuccessUrl("/posts", true)
                         .permitAll()
-                )
+                );
 
-                .logout(logout -> logout
+               /* .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .permitAll()
-                );
+                );*/
 
         return http.build();
     }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
+
         return new BCryptPasswordEncoder();
     }
 }
