@@ -22,7 +22,7 @@ public class Post {
     @Column(name = "excerpt")
     private String excerpt;
 
-    @Column(name = "content", columnDefinition = "LONGTEXT", nullable = false)
+    @Column(name = "content", columnDefinition = "TEXT", nullable = false)
     private String content;
 
     @ManyToOne(optional = false)
