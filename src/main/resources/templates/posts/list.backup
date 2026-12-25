@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog Application</title>
+
+    <link rel="stylesheet" th:href="@{/css/list.css}">
+</head>
+
+<body>
+
+<!-- Visible to unauthenticated users -->
+<div sec:authorize="isAnonymous()">
+    <a th:href="@{/login}">Login</a>
+    <a th:href="@{/register}">Register</a>
+</div>
+
+<!-- Visible to authenticated users -->
+<div sec:authorize="isAuthenticated()">
+
+    <span>
+        Welcome, <span sec:authentication="name"></span>
+    </span>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <h1>My Blog Application</h1>
+
+        <div class="header-actions">
+            <a th:href="@{/posts/new}" class="new-post-link">
+                New Post
+            </a>
+        </div>
+    </header>
+
+    <!-- Success Message -->
+    <div class="success-message"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <!-- Blog Post Filters and Sorting -->
+    <section class="filter-section">
+
+        <div class="toolbar">
+
+            <!-- Search section -->
+            <form th:action="@{/posts}"
+                  method="get"
+                  class="search-section">
+
+                <input type="search"
+                       name="searchTerm"
+                       placeholder="Search articles, authors, tags..."
+                       th:value="${searchTerm}">
+
+                <!-- Preserve existing filters -->
+                <input type="hidden"
+                       name="authorId"
+                       th:value="${selectedAuthorId}">
+
+                <input type="hidden"
+                       name="tagIds"
+                       th:each="tagId : ${selectedTagIds}"
+                       th:value="${tagId}">
+
+                <input type="hidden"
+                       name="fromDate"
+                       th:value="${fromDate}">
+
+                <input type="hidden"
+                       name="toDate"
+                       th:value="${toDate}">
+
+                <input type="hidden"
+                       name="sortOrder"
+                       th:value="${selectedSortOrder}">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            <!-- Filters section -->
+            <form th:action="@{/posts}"
+                  method="get"
+                  class="filter-section">
+
+                <!-- Preserve search and sorting -->
+                <input type="hidden"
+                       name="searchTerm"
+                       th:value="${searchTerm}">
+
+                <input type="hidden"
+                       name="sortOrder"
+                       th:value="${selectedSortOrder}">
+
+                <!-- Author Filter -->
+                <select name="authorId">
+
+                    <option value="">All Authors</option>
+
+                    <option th:each="user : ${users}"
+                            th:value="${user.id}"
+                            th:text="${user.name}"
+                            th:selected="${user.id == selectedAuthorId}">
+                    </option>
+
+                </select>
+
+                <!-- Multiple Tag Filter -->
+                <!--<select name="tagIds" multiple size="3">
+
+                    <option th:each="tag : ${tags}"
+                            th:value="${tag.id}"
+                            th:text="${tag.name}"
+                            th:selected="${selectedTagIds != null and selectedTagIds.contains(tag.id)}">
+                    </option>
+
+                </select>-->
+                <details class="tag-dropdown">
+                    <summary>Select Tags</summary>
+                    <div class="tag-dropdown-content">
+                        <label th:each="tag : ${tags}">
+                            <input type="checkbox"
+                                   name="tagIds"
+                                   th:value="${tag.id}"
+                                   th:checked="${selectedTagIds != null and selectedTagIds.contains(tag.id)}">
+                            <span th:text="${tag.name}"></span>
+                        </label>
+                    </div>
+                </details>
+
+                <!-- Starting Date -->
+                <input type="date"
+                       name="fromDate"
+                       th:value="${fromDate}">
+
+                <!-- Ending Date -->
+                <input type="date"
+                       name="toDate"
+                       th:value="${toDate}">
+
+                <!-- Apply Filters -->
+                <button type="submit">Apply Filters</button>
+
+                <!-- Clear Filters -->
+                <a th:href="@{/posts}">Clear All</a>
+
+            </form>
+
+            <!-- Sorting section -->
+            <form th:action="@{/posts}"
+                  method="get"
+                  class="sort-section">
+
+                <!-- Preserve existing filters -->
+                <input type="hidden"
+                       name="authorId"
+                       th:value="${selectedAuthorId}">
+
+                <input type="hidden"
+                       name="tagIds"
+                       th:each="tagId : ${selectedTagIds}"
+                       th:value="${tagId}">
+
+                <input type="hidden"
+                       name="fromDate"
+                       th:value="${fromDate}">
+
+                <input type="hidden"
+                       name="toDate"
+                       th:value="${toDate}">
+
+                <input type="hidden"
+                       name="searchTerm"
+                       th:value="${searchTerm}">
+
+                <label for="sortOrder">Sort by:</label>
+
+                <select name="sortOrder"
+                        id="sortOrder"
+                        onchange="this.form.submit()">
+
+                    <option value="newest"
+                            th:selected="${selectedSortOrder == 'newest'}">
+                        Newest First
+                    </option>
+
+                    <option value="oldest"
+                            th:selected="${selectedSortOrder == 'oldest'}">
+                        Oldest First
+                    </option>
+
+                </select>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Blog Posts -->
+    <main>
+
+        <div class="post-grid" th:if="${!#lists.isEmpty(posts)}">
+
+            <article class="post-card" th:each="post : ${posts}">
+
+                <h2>
+                    <a th:href="@{/posts/{id}(id=${post.id})}"
+                       th:text="${post.title}">
+                    </a>
+                </h2>
+
+                <p class="post-meta">
+
+                    <span th:text="${post.authorName}"></span>,
+
+                    <span th:text="${post.publishedAt != null
+                        ? post.publishedAt : post.createdAt}">
+                    </span>
+
+                </p>
+
+                <p class="post-excerpt"
+                   th:text="${post.excerpt}">
+                </p>
+
+                <div class="post-tags"
+                     th:if="${not #lists.isEmpty(post.tags)}">
+
+                    <span class="tag"
+                          th:each="tag : ${post.tags}"
+                          th:text="${tag}">
+                    </span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- No Posts Found -->
+        <div class="empty-message" th:if="${#lists.isEmpty(posts)}">
+
+            <h2>No posts available</h2>
+
+            <p>Be the first one to create a blog post!</p>
+
+            <a th:href="@{/posts/new}" class="new-post-link">
+                Create Post
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Pagination -->
+    <nav class="pagination" th:if="${totalPages > 1}">
+
+        <!-- Previous Page -->
+        <a th:if="${currentPage > 0}"
+           th:href="@{/posts(
+               page=${currentPage - 1},
+               authorId=${selectedAuthorId},
+               tagIds=${selectedTagIds},
+               fromDate=${fromDate},
+               toDate=${toDate},
+               searchTerm=${searchTerm},
+               sortOrder=${selectedSortOrder}
+           )}"
+           class="pagination-link">
+
+            &lt; Previous
+
+        </a>
+
+        <!-- Current Page -->
+        <span class="pagination-info">
+
+            Page <span th:text="${currentPage + 1}"></span>
+            of <span th:text="${totalPages}"></span>
+
+        </span>
+
+        <!-- Next Page -->
+        <a th:if="${currentPage + 1 < totalPages}"
+           th:href="@{/posts(
+               page=${currentPage + 1},
+               authorId=${selectedAuthorId},
+               tagIds=${selectedTagIds},
+               fromDate=${fromDate},
+               toDate=${toDate},
+               searchTerm=${searchTerm},
+               sortOrder=${selectedSortOrder}
+           )}"
+           class="pagination-link">
+
+            Next &gt;
+
+        </a>
+
+    </nav>
+
+</div>
+
+</body>
+</html>

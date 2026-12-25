@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<html xmlns:th="http://www.thymeleaf.org"
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
@@ -14,36 +14,44 @@
 
 <body>
 
-<!-- Visible to unauthenticated users -->
-<div sec:authorize="isAnonymous()">
-    <a th:href="@{/login}">Login</a>
-    <a th:href="@{/register}">Register</a>
-</div>
-
-<!-- Visible to authenticated users -->
-<div sec:authorize="isAuthenticated()">
-
-    <span>
-        Welcome, <span sec:authentication="name"></span>
-    </span>
-
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Logout</button>
-    </form>
-
-</div>
-
 <div class="container">
 
     <!-- Header -->
     <header class="header">
+
         <h1>My Blog Application</h1>
 
         <div class="header-actions">
-            <a th:href="@{/posts/new}" class="new-post-link">
-                New Post
+
+            <!-- Anonymous Users -->
+            <div sec:authorize="isAnonymous()" class="auth-actions">
+                <a th:href="@{/login}">Login</a>
+                <a th:href="@{/register}">Register</a>
+            </div>
+
+            <!-- Authenticated Users -->
+            <div sec:authorize="isAuthenticated()" class="user-actions">
+
+                <span>
+                    Welcome, <span sec:authentication="name"></span>
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+
+            <a sec:authorize="hasAnyAuthority('AUTHOR', 'ADMIN')"
+               th:href="@{/posts/new}"
+               class="new-post-link">
+                + New Post
             </a>
+
         </div>
+
     </header>
 
     <!-- Success Message -->
@@ -52,51 +60,56 @@
          th:text="${successMessage}">
     </div>
 
-    <!-- Blog Post Filters and Sorting -->
-    <section class="filter-section">
+    <!-- Search and Filters -->
+    <section class="toolbar">
 
-        <div class="toolbar">
+        <!-- Search Form -->
+        <form th:action="@{/posts}"
+              method="get"
+              class="search-form">
 
-            <!-- Search section -->
+            <input type="search"
+                   name="searchTerm"
+                   placeholder="Search articles, authors, tags..."
+                   th:value="${searchTerm}">
+
+            <!-- Preserve existing filters -->
+            <input type="hidden"
+                   name="authorId"
+                   th:value="${selectedAuthorId}">
+
+            <input type="hidden"
+                   name="tagIds"
+                   th:each="tagId : ${selectedTagIds}"
+                   th:value="${tagId}">
+
+            <input type="hidden"
+                   name="fromDate"
+                   th:value="${fromDate}">
+
+            <input type="hidden"
+                   name="toDate"
+                   th:value="${toDate}">
+
+            <input type="hidden"
+                   name="sortOrder"
+                   th:value="${selectedSortOrder}">
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <!-- Filter Panel -->
+        <div class="filter-panel">
+
+            <div class="filter-heading">
+                <h3>Filter Articles</h3>
+                <span>Refine your results</span>
+            </div>
+
             <form th:action="@{/posts}"
                   method="get"
-                  class="search-section">
-
-                <input type="search"
-                       name="searchTerm"
-                       placeholder="Search articles, authors, tags..."
-                       th:value="${searchTerm}">
-
-                <!-- Preserve existing filters -->
-                <input type="hidden"
-                       name="authorId"
-                       th:value="${selectedAuthorId}">
-
-                <input type="hidden"
-                       name="tagIds"
-                       th:each="tagId : ${selectedTagIds}"
-                       th:value="${tagId}">
-
-                <input type="hidden"
-                       name="fromDate"
-                       th:value="${fromDate}">
-
-                <input type="hidden"
-                       name="toDate"
-                       th:value="${toDate}">
-
-                <input type="hidden"
-                       name="sortOrder"
-                       th:value="${selectedSortOrder}">
-
-                <button type="submit">Search</button>
-
-            </form>
-
-            <!-- Filters section -->
-            <form th:action="@{/posts}"
-                  method="get"
-                  class="filter-section">
+                  class="filters-form">
 
                 <!-- Preserve search and sorting -->
                 <input type="hidden"
@@ -121,26 +134,25 @@
                 </select>
 
                 <!-- Multiple Tag Filter -->
-                <!--<select name="tagIds" multiple size="3">
-
-                    <option th:each="tag : ${tags}"
-                            th:value="${tag.id}"
-                            th:text="${tag.name}"
-                            th:selected="${selectedTagIds != null and selectedTagIds.contains(tag.id)}">
-                    </option>
-
-                </select>-->
                 <details class="tag-dropdown">
+
                     <summary>Select Tags</summary>
+
                     <div class="tag-dropdown-content">
+
                         <label th:each="tag : ${tags}">
+
                             <input type="checkbox"
                                    name="tagIds"
                                    th:value="${tag.id}"
                                    th:checked="${selectedTagIds != null and selectedTagIds.contains(tag.id)}">
+
                             <span th:text="${tag.name}"></span>
+
                         </label>
+
                     </div>
+
                 </details>
 
                 <!-- Starting Date -->
@@ -154,17 +166,21 @@
                        th:value="${toDate}">
 
                 <!-- Apply Filters -->
-                <button type="submit">Apply Filters</button>
+                <button type="submit">
+                    Apply Filters
+                </button>
 
                 <!-- Clear Filters -->
-                <a th:href="@{/posts}">Clear All</a>
+                <a th:href="@{/posts}" class="clear-filters">
+                    Clear All
+                </a>
 
             </form>
 
-            <!-- Sorting section -->
+            <!-- Sorting -->
             <form th:action="@{/posts}"
                   method="get"
-                  class="sort-section">
+                  class="sort-form">
 
                 <!-- Preserve existing filters -->
                 <input type="hidden"
@@ -188,23 +204,27 @@
                        name="searchTerm"
                        th:value="${searchTerm}">
 
-                <label for="sortOrder">Sort by:</label>
+                <div class="sort-controls">
 
-                <select name="sortOrder"
-                        id="sortOrder"
-                        onchange="this.form.submit()">
+                    <label for="sortOrder">Sort by:</label>
 
-                    <option value="newest"
-                            th:selected="${selectedSortOrder == 'newest'}">
-                        Newest First
-                    </option>
+                    <select name="sortOrder"
+                            id="sortOrder"
+                            onchange="this.form.submit()">
 
-                    <option value="oldest"
-                            th:selected="${selectedSortOrder == 'oldest'}">
-                        Oldest First
-                    </option>
+                        <option value="newest"
+                                th:selected="${selectedSortOrder == 'newest'}">
+                            Newest First
+                        </option>
 
-                </select>
+                        <option value="oldest"
+                                th:selected="${selectedSortOrder == 'oldest'}">
+                            Oldest First
+                        </option>
+
+                    </select>
+
+                </div>
 
             </form>
 
@@ -254,7 +274,8 @@
         </div>
 
         <!-- No Posts Found -->
-        <div class="empty-message" th:if="${#lists.isEmpty(posts)}">
+        <div class="empty-message"
+             th:if="${#lists.isEmpty(posts)}">
 
             <h2>No posts available</h2>
 
